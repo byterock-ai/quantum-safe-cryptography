@@ -1,0 +1,91 @@
+# Runs this Action on GitHub against the sample app, with the repository secret QSC_LICENSE_KEY.
+# Checks the outputs, the fail-on gate and the missing-key error. Not run for pull requests from forks
+# (they get no secrets).
+name: Self-test
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Scan the sample app
+        id: qsc
+        uses: ./
+        with:
+          license-key: ${{ secrets.QSC_LICENSE_KEY }}
+          path: sample-app
+          app-name: Sample payments app
+          fail-on: none
+
+      - name: Check the outputs
+        env:
+          EXIT: ${{ steps.qsc.outputs.exit-code }}
+          FINDINGS: ${{ steps.qsc.outputs.findings }}
+          CRITICAL: ${{ steps.qsc.outputs.critical }}
+          SCORE: ${{ steps.qsc.outputs.readiness-score }}
+          DIR: ${{ steps.qsc.outputs.report-dir }}
+        run: |
+          echo "exit=$EXIT findings=$FINDINGS critical=$CRITICAL score=$SCORE"
+          test "$EXIT" = "0"
+          test "$FINDINGS" -ge 30
+          test "$CRITICAL" -ge 5
+          for f in qsc-report.html qsc-report.sarif qsc-cbom.cdx.json qsc-report.json qsc-evidence.json; do
+            test -s "$DIR/$f" || { echo "missing $f"; exit 1; }
+          done
+          grep -q '"uri": *"sample-app/' "$RUNNER_TEMP/qsc-report.github.sarif"
+          docker run --rm -v "$PWD/$DIR:/r:ro" byterock/quantumsafecryptography:1 verify /r
+
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Scan with fail-on critical (must fail)
+        id: qsc
+        continue-on-error: true
+        uses: ./
+        with:
+          license-key: ${{ secrets.QSC_LICENSE_KEY }}
+          path: sample-app
+          fail-on: critical
+          upload-sarif: "false"
+          upload-artifact: "false"
+
+      - name: Check the gate tripped
+        env:
+          OUTCOME: ${{ steps.qsc.outcome }}
+          EXIT: ${{ steps.qsc.outputs.exit-code }}
+        run: |
+          echo "outcome=$OUTCOME exit=$EXIT"
+          test "$OUTCOME" = "failure"
+          test "$EXIT" = "1"
+
+  no-key:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Scan without a key (must fail with a clear error)
+        id: qsc
+        continue-on-error: true
+        uses: ./
+        with:
+          license-key: ""
+          path: sample-app
+          upload-sarif: "false"
+          upload-artifact: "false"
+
+      - name: Check it failed
+        env:
+          OUTCOME: ${{ steps.qsc.outcome }}
+        run: test "$OUTCOME" = "failure"
