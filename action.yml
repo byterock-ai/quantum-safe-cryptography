@@ -101,7 +101,7 @@ runs:
           exit 2
         fi
         if [ -z "$QSC_LICENSE_KEY" ]; then
-          echo "::error::No licence key. Add it as a repository secret named QSC_LICENSE_KEY and pass license-key: \${{ secrets.QSC_LICENSE_KEY }}. Free 30-day key: https://quantumsafecryptography.com/get-key"
+          echo "::error::No licence key. Add it as a repository secret named QSC_LICENSE_KEY and pass it to this Action as license-key (from secrets.QSC_LICENSE_KEY). Free 30-day key: https://quantumsafecryptography.com/get-key"
           exit 3
         fi
         case "$IN_FAIL_ON" in critical|high|medium|low|new|none) ;; *)
