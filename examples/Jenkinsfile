@@ -1,0 +1,24 @@
+// Store the licence key as a "Secret text" credential with the ID qsc-license-key.
+// Needs Docker on the agent. The scan fails the build on critical findings; the reports are archived either way.
+pipeline {
+  agent any
+  stages {
+    stage('Quantum-safe scan') {
+      steps {
+        withCredentials([string(credentialsId: 'qsc-license-key', variable: 'QSC_LICENSE_KEY')]) {
+          sh '''
+            docker run --rm -u "$(id -u):$(id -g)" -e QSC_LICENSE_KEY \
+              -v "$WORKSPACE:/src" -w /src \
+              byterock/quantumsafecryptography:1 \
+              scan . --format html,sarif,cbom,json --fail-on critical --no-live
+          '''
+        }
+      }
+    }
+  }
+  post {
+    always {
+      archiveArtifacts artifacts: 'qsc-reports/**', allowEmptyArchive: true
+    }
+  }
+}

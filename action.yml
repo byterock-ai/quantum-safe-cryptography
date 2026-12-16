@@ -1,0 +1,171 @@
+name: Quantum Safe Cryptography Scan
+description: Find quantum-vulnerable cryptography (RSA, ECC, Diffie-Hellman, weak TLS) and map it to NIST IR 8547, CNSA 2.0 and DORA.
+author: ByteRock AI
+branding:
+  icon: shield
+  color: blue
+
+inputs:
+  license-key:
+    description: Your licence key. Store it as a secret (QSC_LICENSE_KEY). Get a free 30-day key at https://quantumsafecryptography.com/get-key
+    required: true
+  evidence-key:
+    description: Optional evidence signing key (the contents of the file from `qsc evidence keygen`), stored as a secret. Without it each run signs with a new key.
+    required: false
+    default: ""
+  path:
+    description: Folder to scan, relative to the repository root.
+    required: false
+    default: "."
+  fail-on:
+    description: "Fail the job on findings at or above this level: critical, high, medium, low, new (needs baseline) or none."
+    required: false
+    default: "none"
+  formats:
+    description: "Report formats, comma-separated: html, sarif, cbom, json, md, or all. SARIF and JSON are always written."
+    required: false
+    default: "html,sarif,cbom,json"
+  output-dir:
+    description: Where to write the reports, relative to the repository root.
+    required: false
+    default: "qsc-reports"
+  exclude:
+    description: "Globs to skip, one per line, matched against paths relative to `path` or against file names: `vendor/*`, `*.min.js`."
+    required: false
+    default: ""
+  baseline:
+    description: A qsc-report.json from an earlier scan, relative to the repository root. Adds fixed / new / still-open counts.
+    required: false
+    default: ""
+  app-name:
+    description: Name shown in the reports. Defaults to the repository name.
+    required: false
+    default: ""
+  image:
+    description: Scanner image. `:1` follows every 1.x release; pin a version such as `:1.0.4` for repeatable results.
+    required: false
+    default: "byterock/quantumsafecryptography:1"
+  upload-sarif:
+    description: "Upload findings to GitHub code scanning (needs `security-events: write`; private repositories need GitHub Advanced Security)."
+    required: false
+    default: "true"
+  upload-artifact:
+    description: Keep the reports folder as a workflow artifact.
+    required: false
+    default: "true"
+
+outputs:
+  exit-code:
+    description: "Scanner exit code: 0 passed, 1 the fail-on gate tripped, 2 error, 3 licence problem."
+    value: ${{ steps.scan.outputs.exit-code }}
+  readiness-score:
+    description: Readiness score from 0 to 100.
+    value: ${{ steps.summary.outputs.readiness-score }}
+  findings:
+    description: Number of findings to address.
+    value: ${{ steps.summary.outputs.findings }}
+  critical:
+    description: Critical findings.
+    value: ${{ steps.summary.outputs.critical }}
+  high:
+    description: High findings.
+    value: ${{ steps.summary.outputs.high }}
+  report-dir:
+    description: Folder that holds the reports.
+    value: ${{ inputs.output-dir }}
+  sarif-file:
+    description: Path to the SARIF report.
+    value: ${{ inputs.output-dir }}/qsc-report.sarif
+
+runs:
+  using: composite
+  steps:
+    - name: Scan for quantum-vulnerable cryptography
+      id: scan
+      shell: bash
+      env:
+        QSC_LICENSE_KEY: ${{ inputs.license-key }}
+        QSC_EVIDENCE_KEY: ${{ inputs.evidence-key }}
+        IN_PATH: ${{ inputs.path }}
+        IN_FAIL_ON: ${{ inputs.fail-on }}
+        IN_FORMATS: ${{ inputs.formats }}
+        IN_OUTPUT_DIR: ${{ inputs.output-dir }}
+        IN_EXCLUDE: ${{ inputs.exclude }}
+        IN_BASELINE: ${{ inputs.baseline }}
+        IN_APP_NAME: ${{ inputs.app-name }}
+        IN_IMAGE: ${{ inputs.image }}
+      run: |
+        set -uo pipefail
+        if [ "$RUNNER_OS" != "Linux" ]; then
+          echo "::error::The scanner runs as a Linux container. Use a Linux runner such as ubuntu-latest."
+          exit 2
+        fi
+        if [ -z "$QSC_LICENSE_KEY" ]; then
+          echo "::error::No licence key. Add it as a repository secret named QSC_LICENSE_KEY and pass license-key: \${{ secrets.QSC_LICENSE_KEY }}. Free 30-day key: https://quantumsafecryptography.com/get-key"
+          exit 3
+        fi
+        case "$IN_FAIL_ON" in critical|high|medium|low|new|none) ;; *)
+          echo "::error::fail-on must be critical, high, medium, low, new or none (got '$IN_FAIL_ON')"; exit 2 ;;
+        esac
+        for p in "$IN_PATH" "$IN_OUTPUT_DIR" "$IN_BASELINE"; do
+          case "$p" in /*|*..*) echo "::error::Paths must be relative to the repository root and stay inside it (got '$p')"; exit 2 ;; esac
+        done
+
+        formats="$IN_FORMATS"
+        [ "$formats" = "all" ] || formats="$formats,sarif,json"
+        args=(scan "$IN_PATH" --format "$formats" --output-dir "$IN_OUTPUT_DIR" --fail-on "$IN_FAIL_ON" --no-live)
+        while IFS= read -r glob; do
+          glob="$(echo "$glob" | xargs)"
+          [ -n "$glob" ] && args+=(--exclude "$glob")
+        done <<< "$IN_EXCLUDE"
+        [ -n "$IN_BASELINE" ] && args+=(--baseline "$IN_BASELINE")
+        export QSC_APP_NAME="${IN_APP_NAME:-${GITHUB_REPOSITORY#*/}}"
+
+        docker pull --quiet "$IN_IMAGE" >/dev/null || { echo "::error::Could not pull $IN_IMAGE"; exit 2; }
+        mkdir -p "$GITHUB_WORKSPACE/$IN_OUTPUT_DIR"
+        set +e
+        docker run --rm -u "$(id -u):$(id -g)" \
+          -e QSC_LICENSE_KEY -e QSC_EVIDENCE_KEY -e QSC_APP_NAME \
+          -v "$GITHUB_WORKSPACE:/src" -w /src \
+          "$IN_IMAGE" "${args[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ "$code" -ge 2 ]; then
+          echo "::error::The scan did not complete (exit code $code). See the log above."
+          exit "$code"
+        fi
+
+    - name: Summarise findings
+      id: summary
+      if: always() && steps.scan.outputs.exit-code != ''
+      shell: bash
+      env:
+        IN_PATH: ${{ inputs.path }}
+        IN_OUTPUT_DIR: ${{ inputs.output-dir }}
+      run: python3 "$GITHUB_ACTION_PATH/scripts/summary.py"
+
+    - name: Upload to GitHub code scanning
+      if: always() && inputs.upload-sarif == 'true' && steps.summary.outputs.sarif-upload != ''
+      continue-on-error: true
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: ${{ steps.summary.outputs.sarif-upload }}
+        category: quantum-safe-cryptography
+
+    - name: Keep the reports
+      if: always() && inputs.upload-artifact == 'true' && steps.scan.outputs.exit-code != ''
+      uses: actions/upload-artifact@v7
+      with:
+        name: quantum-safe-reports
+        path: ${{ inputs.output-dir }}
+        if-no-files-found: warn
+
+    - name: Apply the fail-on gate
+      if: steps.scan.outputs.exit-code == '1'
+      shell: bash
+      env:
+        IN_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        echo "::error::Findings at or above '$IN_FAIL_ON'. See the job summary and the Security tab."
+        exit 1

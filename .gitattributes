@@ -1,0 +1,6 @@
+# LF everywhere, so the Action scripts and examples run on Linux runners as written.
+* text=auto eol=lf
+*.png binary
+
+# The sample report is sealed by qsc-evidence.json: its bytes must never change on checkout.
+sample-report/** -text

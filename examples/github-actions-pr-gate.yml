@@ -1,0 +1,35 @@
+# Fail pull requests only on NEW quantum-vulnerable cryptography, not on what is already there.
+# The main branch keeps its latest report as an artifact; pull requests compare against it.
+name: Quantum-safe gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  actions: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Fetch the main branch's last report
+        if: github.event_name == 'pull_request'
+        continue-on-error: true   # the first run has nothing to compare against
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_id=$(gh run list --branch main --workflow "${{ github.workflow }}" --status success --limit 1 --json databaseId --jq '.[0].databaseId')
+          gh run download "$run_id" --name quantum-safe-reports --dir .qsc-baseline
+
+      - uses: byterock-ai/quantum-safe-cryptography@v1
+        with:
+          license-key: ${{ secrets.QSC_LICENSE_KEY }}
+          baseline: ${{ github.event_name == 'pull_request' && hashFiles('.qsc-baseline/qsc-report.json') != '' && '.qsc-baseline/qsc-report.json' || '' }}
+          fail-on: ${{ github.event_name == 'pull_request' && 'new' || 'none' }}
+          exclude: .qsc-baseline/*

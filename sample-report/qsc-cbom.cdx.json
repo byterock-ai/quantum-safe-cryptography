@@ -1,0 +1,722 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:ef6aba73-5204-4149-b06b-a8a94b344b1c",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-16T14:46:35Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "name": "quantum-safe-compliance",
+          "version": "1.0.4"
+        }
+      ]
+    },
+    "component": {
+      "type": "application",
+      "name": "Sample payments app",
+      "bom-ref": "root"
+    },
+    "properties": [
+      {
+        "name": "qsc:readiness_score",
+        "value": "21"
+      }
+    ]
+  },
+  "components": [
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDH/key-agree/0",
+      "name": "ECDH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/nginx.conf",
+            "additionalContext": "nginx ssl_ecdh_curve without hybrid post-quantum group (prime256v1)",
+            "line": 11
+          },
+          {
+            "location": "config/sshd_config",
+            "additionalContext": "SSH KexAlgorithms without post-quantum hybrid (diffie-hellman-group14-sha256,ecdh-sha2-nistp256)",
+            "line": 4
+          },
+          {
+            "location": "python/auth_service.py",
+            "additionalContext": "ECDH key exchange",
+            "line": 25
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-PROTO-0101"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DH/kex/1",
+      "name": "DH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kex",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "other"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/example/payments/SessionKeys.java",
+            "additionalContext": "Key pair generation (DH)",
+            "line": 19
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0003"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/DH/key-agree/2",
+      "name": "DH",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "key-agree",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "keygen"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/example/payments/SessionKeys.java",
+            "additionalContext": "Key agreement (DH)",
+            "line": 22
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0003"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA/pke/3",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "pke",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "encrypt"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/example/payments/SessionKeys.java",
+            "additionalContext": "Asymmetric encryption (RSA)",
+            "line": 29
+          },
+          {
+            "location": "node/server.js",
+            "additionalContext": "RSA encryption (publicEncrypt)",
+            "line": 16
+          },
+          {
+            "location": "go/signer.go",
+            "additionalContext": "RSA key generation 3072",
+            "line": 17
+          },
+          {
+            "location": "java/src/main/java/com/example/payments/TokenSigner.java",
+            "additionalContext": "Key pair generation (RSA)",
+            "line": 21
+          },
+          {
+            "location": "node/server.js",
+            "additionalContext": "Key pair generation (rsa)",
+            "line": 9
+          },
+          {
+            "location": "python/auth_service.py",
+            "additionalContext": "RSA key generation 2048",
+            "line": 11
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0001"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/certificate/RSA/signature/4",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "certificate",
+        "certificateProperties": {
+          "subjectName": "O=Example Payments (sample),CN=payments.example.com",
+          "notValidAfter": "2036-12-13",
+          "signatureAlgorithmRef": "sha256WithRSAEncryption"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "certs/server.crt",
+            "additionalContext": "Certificate key RSA 2048-bit, signed with sha256WithRSAEncryption, expires 2036-12-13 \u2014 O=Example Payments (sample),CN=payments.example.com",
+            "line": 1
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-PROTO-0105"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "standard-pending"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/protocol/TLS-LEGACY/other/5",
+      "name": "TLS-LEGACY",
+      "cryptoProperties": {
+        "assetType": "protocol",
+        "protocolProperties": {
+          "type": "tls"
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/nginx.conf",
+            "additionalContext": "nginx ssl_protocols allows TLSv1",
+            "line": 9
+          },
+          {
+            "location": "node/server.js",
+            "additionalContext": "Legacy TLS minimum version (TLSv1)",
+            "line": 28
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-PROTO-0102"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/RSA/signature/6",
+      "name": "RSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/sshd_config",
+            "additionalContext": "SSH host key type rsa",
+            "line": 2
+          },
+          {
+            "location": "go/signer.go",
+            "additionalContext": "RSA signature (SignPKCS1v15)",
+            "line": 22
+          },
+          {
+            "location": "java/src/main/java/com/example/payments/TokenSigner.java",
+            "additionalContext": "Digital signature (SHA256withRSA)",
+            "line": 31
+          },
+          {
+            "location": "python/auth_service.py",
+            "additionalContext": "JWT signed with RS256",
+            "line": 17
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0002"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ECDSA/signature/7",
+      "name": "ECDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "config/sshd_config",
+            "additionalContext": "SSH host key type ecdsa",
+            "line": 3
+          },
+          {
+            "location": "go/signer.go",
+            "additionalContext": "ECDSA (GenerateKey)",
+            "line": 26
+          },
+          {
+            "location": "go/signer.go",
+            "additionalContext": "ECDSA (SignASN1)",
+            "line": 31
+          },
+          {
+            "location": "java/src/main/java/com/example/payments/TokenSigner.java",
+            "additionalContext": "Digital signature (SHA256withECDSA)",
+            "line": 38
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0004"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/EC/kex/8",
+      "name": "EC",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kex",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "other"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/example/payments/TokenSigner.java",
+            "additionalContext": "Key pair generation (EC)",
+            "line": 25
+          },
+          {
+            "location": "node/server.js",
+            "additionalContext": "Key pair generation (ec)",
+            "line": 8
+          },
+          {
+            "location": "python/auth_service.py",
+            "additionalContext": "Elliptic-curve key generation (SECP256R1)",
+            "line": 13
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0004"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/SHA-1/hash/9",
+      "name": "SHA-1",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/example/payments/TokenSigner.java",
+            "additionalContext": "Weak hash function (SHA-1)",
+            "line": 45
+          },
+          {
+            "location": "node/server.js",
+            "additionalContext": "Weak hash (sha1)",
+            "line": 20
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0006"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/EdDSA/signature/10",
+      "name": "EdDSA",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "signature",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "sign"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "python/auth_service.py",
+            "additionalContext": "Ed25519 signature key",
+            "line": 12
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0004"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/MD5/hash/11",
+      "name": "MD5",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "hash",
+          "nistQuantumSecurityLevel": 0,
+          "cryptoFunctions": [
+            "digest"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "python/auth_service.py",
+            "additionalContext": "Weak hash (md5)",
+            "line": 29
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "broken"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0006"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/ML-KEM/kem/12",
+      "name": "ML-KEM",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "kem",
+          "nistQuantumSecurityLevel": 3,
+          "cryptoFunctions": [
+            "encapsulate"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "go/kem.go",
+            "additionalContext": "ML-KEM-768 in use",
+            "line": 8
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "safe"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0000"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "no-action"
+        }
+      ]
+    },
+    {
+      "type": "cryptographic-asset",
+      "bom-ref": "crypto/algorithm/AES/block-cipher/13",
+      "name": "AES",
+      "cryptoProperties": {
+        "assetType": "algorithm",
+        "algorithmProperties": {
+          "primitive": "block-cipher",
+          "nistQuantumSecurityLevel": 1,
+          "cryptoFunctions": [
+            "other"
+          ]
+        }
+      },
+      "evidence": {
+        "occurrences": [
+          {
+            "location": "java/src/main/java/com/example/payments/SessionKeys.java",
+            "additionalContext": "Symmetric cipher (AES)",
+            "line": 35
+          }
+        ]
+      },
+      "properties": [
+        {
+          "name": "qsc:quantum",
+          "value": "weakened"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0008"
+        },
+        {
+          "name": "qsc:readiness",
+          "value": "fix-available"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "org.bouncycastle:bcprov-jdk15on",
+      "version": "1.70",
+      "bom-ref": "lib/maven/org.bouncycastle:bcprov-jdk15on@1.70",
+      "properties": [
+        {
+          "name": "qsc:pqc",
+          "value": "none"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-LIB-0205"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "node-forge",
+      "version": "1.3.0",
+      "bom-ref": "lib/npm/node-forge@1.3.0",
+      "properties": [
+        {
+          "name": "qsc:pqc",
+          "value": "none"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-ALG-0001"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "jsonwebtoken",
+      "version": "8.5.1",
+      "bom-ref": "lib/npm/jsonwebtoken@8.5.1",
+      "properties": [
+        {
+          "name": "qsc:pqc",
+          "value": "provider-pending"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-PROTO-0104"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "cryptography",
+      "version": "41.0.0",
+      "bom-ref": "lib/pypi/cryptography@41.0.0",
+      "properties": [
+        {
+          "name": "qsc:pqc",
+          "value": "available"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-LIB-0207"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "name": "PyJWT",
+      "version": "2.8.0",
+      "bom-ref": "lib/pypi/PyJWT@2.8.0",
+      "properties": [
+        {
+          "name": "qsc:pqc",
+          "value": "provider-pending"
+        },
+        {
+          "name": "qsc:advisory",
+          "value": "QSC-PROTO-0104"
+        }
+      ]
+    }
+  ]
+}

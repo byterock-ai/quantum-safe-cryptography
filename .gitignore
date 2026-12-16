@@ -1,0 +1,10 @@
+# Reports from local test scans (sample-report/ is kept on purpose)
+qsc-reports/
+.qsc-baseline/
+
+# Never commit keys
+*.key
+*.pem
+evidence-key*.json
+.qsc-license
+.env

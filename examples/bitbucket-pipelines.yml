@@ -1,0 +1,11 @@
+# Add QSC_LICENSE_KEY as a secured repository variable.
+pipelines:
+  default:
+    - step:
+        name: Quantum-safe scan
+        image:
+          name: byterock/quantumsafecryptography:1
+        script:
+          - qsc scan . --format html,sarif,cbom,json --fail-on critical --no-live
+        artifacts:
+          - qsc-reports/**

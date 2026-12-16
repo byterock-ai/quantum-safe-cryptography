@@ -1,0 +1,24 @@
+# Add QSC_LICENSE_KEY as a secret pipeline variable. Secret variables are not passed to scripts
+# automatically, so the step maps it into the environment.
+trigger:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+  - checkout: self
+
+  - script: |
+      docker run --rm -u "$(id -u):$(id -g)" -e QSC_LICENSE_KEY \
+        -v "$(Build.SourcesDirectory):/src" -w /src \
+        byterock/quantumsafecryptography:1 \
+        scan . --format html,sarif,cbom,json --fail-on critical --no-live
+    displayName: Quantum-safe scan
+    env:
+      QSC_LICENSE_KEY: $(QSC_LICENSE_KEY)
+
+  - publish: qsc-reports
+    artifact: quantum-safe-reports
+    condition: always()
+    displayName: Keep the reports

@@ -1,0 +1,5 @@
+# DELIBERATELY VULNERABLE SAMPLE. Do not copy into real config.
+HostKey /etc/ssh/ssh_host_rsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+KexAlgorithms diffie-hellman-group14-sha256,ecdh-sha2-nistp256
+HostKeyAlgorithms rsa-sha2-256,ecdsa-sha2-nistp256

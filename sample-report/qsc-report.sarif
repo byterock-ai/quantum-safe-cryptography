@@ -1,0 +1,1545 @@
+{
+  "version": "2.1.0",
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "Quantum Safe Cryptography",
+          "version": "1.0.4",
+          "informationUri": "https://quantumsafecryptography.com",
+          "rules": [
+            {
+              "id": "QSC-PROTO-0101",
+              "name": "QSCPROTO0101",
+              "shortDescription": {
+                "text": "TLS without hybrid post-quantum key exchange"
+              },
+              "fullDescription": {
+                "text": "The TLS configuration or endpoint negotiates only classical groups (X25519, P-256/P-384, FFDHE). Traffic can be recorded now and decrypted later."
+              },
+              "help": {
+                "text": "Every API call, login and file transfer over this channel is a harvest-now target.\n\nFix: Enable TLS 1.3 with X25519MLKEM768 listed first; keep X25519 as a fallback for old clients.",
+                "markdown": "**Risk:** Every API call, login and file transfer over this channel is a harvest-now target.\n\n**Fix:** Enable TLS 1.3 with X25519MLKEM768 listed first; keep X25519 as a fallback for old clients.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-PROTO-0101)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-PROTO-0101",
+              "properties": {
+                "security-severity": "9.5",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-PROTO-0103",
+              "name": "QSCPROTO0103",
+              "shortDescription": {
+                "text": "SSH without post-quantum hybrid key exchange"
+              },
+              "fullDescription": {
+                "text": "The SSH server, client or library negotiates only classical key exchange (curve25519-sha256, ecdh-sha2-*, diffie-hellman-*)."
+              },
+              "help": {
+                "text": "Recorded admin and file-transfer sessions can be decrypted later.\n\nFix: Enable mlkem768x25519-sha256 (OpenSSH 9.9+, default in 10.0) or sntrup761x25519-sha512 first in KexAlgorithms.",
+                "markdown": "**Risk:** Recorded admin and file-transfer sessions can be decrypted later.\n\n**Fix:** Enable mlkem768x25519-sha256 (OpenSSH 9.9+, default in 10.0) or sntrup761x25519-sha512 first in KexAlgorithms.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-PROTO-0103)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-PROTO-0103",
+              "properties": {
+                "security-severity": "8.0",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-ALG-0003",
+              "name": "QSCALG0003",
+              "shortDescription": {
+                "text": "Classical key agreement (ECDH, X25519, finite-field Diffie-Hellman)"
+              },
+              "fullDescription": {
+                "text": "ECDH, X25519/X448 and finite-field Diffie-Hellman key agreement (TLS, SSH, IPsec, Signal-style protocols, application KEX) are broken by Shor's algorithm."
+              },
+              "help": {
+                "text": "Recorded sessions can be decrypted later (harvest now, decrypt later). This is the highest-priority migration for data in transit.\n\nFix: Use hybrid key exchange: X25519MLKEM768 in TLS 1.3, mlkem768x25519-sha256 in SSH, or ML-KEM-768 combined with the existing ECDH in custom protocols.",
+                "markdown": "**Risk:** Recorded sessions can be decrypted later (harvest now, decrypt later). This is the highest-priority migration for data in transit.\n\n**Fix:** Use hybrid key exchange: X25519MLKEM768 in TLS 1.3, mlkem768x25519-sha256 in SSH, or ML-KEM-768 combined with the existing ECDH in custom protocols.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-ALG-0003)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-ALG-0003",
+              "properties": {
+                "security-severity": "9.5",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-ALG-0001",
+              "name": "QSCALG0001",
+              "shortDescription": {
+                "text": "RSA used for encryption or key transport (harvest-now-decrypt-later exposure)"
+              },
+              "fullDescription": {
+                "text": "RSA encryption (RSA-OAEP, PKCS#1 v1.5) and RSA key transport (TLS 1.2 TLS_RSA_* suites, CMS/PKCS#7, PGP, wrapped data keys) will be broken by a cryptographically relevant quantum computer."
+              },
+              "help": {
+                "text": "Anything encrypted under RSA today can be recorded now and decrypted later. Data that must stay confidential beyond about 2030 (customer records, loan files, health and government data) is already exposed.\n\nFix: Replace RSA key transport with ML-KEM-768 (FIPS 203), or with hybrid X25519MLKEM768 inside TLS 1.3, and protect bulk data with AES-256.",
+                "markdown": "**Risk:** Anything encrypted under RSA today can be recorded now and decrypted later. Data that must stay confidential beyond about 2030 (customer records, loan files, health and government data) is already exposed.\n\n**Fix:** Replace RSA key transport with ML-KEM-768 (FIPS 203), or with hybrid X25519MLKEM768 inside TLS 1.3, and protect bulk data with AES-256.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-ALG-0001)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-ALG-0001",
+              "properties": {
+                "security-severity": "9.5",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-PROTO-0105",
+              "name": "QSCPROTO0105",
+              "shortDescription": {
+                "text": "X.509 certificate or key with a quantum-vulnerable algorithm"
+              },
+              "fullDescription": {
+                "text": "The certificate or key uses RSA, ECDSA or EdDSA. Public web PKI can't issue post-quantum certificates yet (browsers plan Merkle Tree Certificates from 2027); private PKI can (ML-DSA in X.509 is RFC 9881)."
+              },
+              "help": {
+                "text": "Identity forgery later. Long-lived internal roots are the hardest to replace.\n\nFix: Private PKI: plan ML-DSA roots and intermediates now. Public certificates: automate issuance (ACME) and track CA/browser roadmaps.",
+                "markdown": "**Risk:** Identity forgery later. Long-lived internal roots are the hardest to replace.\n\n**Fix:** Private PKI: plan ML-DSA roots and intermediates now. Public certificates: automate issuance (ACME) and track CA/browser roadmaps.\n\nReadiness: Waiting for standard\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-PROTO-0105)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-PROTO-0105",
+              "properties": {
+                "security-severity": "8.0",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-PROTO-0102",
+              "name": "QSCPROTO0102",
+              "shortDescription": {
+                "text": "Legacy TLS/SSL protocol versions enabled (SSLv3, TLS 1.0, TLS 1.1)"
+              },
+              "fullDescription": {
+                "text": "SSLv3, TLS 1.0 and TLS 1.1 are deprecated (RFC 8996) and cannot carry hybrid post-quantum key exchange, which needs TLS 1.3."
+              },
+              "help": {
+                "text": "Classical downgrade attacks now; blocks the quantum-safe upgrade path.\n\nFix: Allow TLS 1.3 (and TLS 1.2 only where required).",
+                "markdown": "**Risk:** Classical downgrade attacks now; blocks the quantum-safe upgrade path.\n\n**Fix:** Allow TLS 1.3 (and TLS 1.2 only where required).\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-PROTO-0102)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-PROTO-0102",
+              "properties": {
+                "security-severity": "8.0",
+                "regulations": [
+                  "NIST IR 8547",
+                  "EU DORA",
+                  "CERT-In CBOM guidelines"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-classical",
+                  "CWE-326"
+                ]
+              }
+            },
+            {
+              "id": "QSC-ALG-0002",
+              "name": "QSCALG0002",
+              "shortDescription": {
+                "text": "RSA digital signatures"
+              },
+              "fullDescription": {
+                "text": "RSA signatures (PKCS#1 v1.5, RSA-PSS, RS256/PS256 tokens, code signing, certificates) can be forged once a CRQC exists."
+              },
+              "help": {
+                "text": "No retroactive exposure, but forged signatures would defeat software updates, documents and identities. Long-lived roots and firmware keys must move first, because replacing them takes years.\n\nFix: Move to ML-DSA-65 (FIPS 204); use SLH-DSA (FIPS 205) or LMS/XMSS for long-lived roots and firmware signing.",
+                "markdown": "**Risk:** No retroactive exposure, but forged signatures would defeat software updates, documents and identities. Long-lived roots and firmware keys must move first, because replacing them takes years.\n\n**Fix:** Move to ML-DSA-65 (FIPS 204); use SLH-DSA (FIPS 205) or LMS/XMSS for long-lived roots and firmware signing.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-ALG-0002)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-ALG-0002",
+              "properties": {
+                "security-severity": "8.0",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-ALG-0004",
+              "name": "QSCALG0004",
+              "shortDescription": {
+                "text": "Elliptic-curve signatures (ECDSA, EdDSA, secp256k1)"
+              },
+              "fullDescription": {
+                "text": "ECDSA (P-256/P-384, secp256k1), Ed25519 and Ed448 signatures can be forged with a CRQC. This covers certificates, JWT ES256/EdDSA, SSH host and user keys, blockchain transactions and code signing."
+              },
+              "help": {
+                "text": "Forgery of identities, transactions and software. Blockchain addresses whose public keys are exposed are directly at risk.\n\nFix: Move to ML-DSA-65 (FIPS 204); see QSC-ALG-0002 for code. Use SLH-DSA where very long-term trust is needed.",
+                "markdown": "**Risk:** Forgery of identities, transactions and software. Blockchain addresses whose public keys are exposed are directly at risk.\n\n**Fix:** Move to ML-DSA-65 (FIPS 204); see QSC-ALG-0002 for code. Use SLH-DSA where very long-term trust is needed.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-ALG-0004)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-ALG-0004",
+              "properties": {
+                "security-severity": "8.0",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-LIB-0205",
+              "name": "QSCLIB0205",
+              "shortDescription": {
+                "text": "Bouncy Castle version without final FIPS 203/204/205 algorithms"
+              },
+              "fullDescription": {
+                "text": "Final ML-KEM, ML-DSA and SLH-DSA names arrived in Bouncy Castle Java 1.79 (bcprov-jdk18on). bcprov-jdk15on is a retired line."
+              },
+              "help": {
+                "text": "Pre-standard or no PQC algorithms.\n\nFix: Upgrade to bcprov-jdk18on 1.79+ (Java) or BouncyCastle.Cryptography 2.5+ (.NET).",
+                "markdown": "**Risk:** Pre-standard or no PQC algorithms.\n\n**Fix:** Upgrade to bcprov-jdk18on 1.79+ (Java) or BouncyCastle.Cryptography 2.5+ (.NET).\n\nReadiness: Upgrade required\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-LIB-0205)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-LIB-0205",
+              "properties": {
+                "security-severity": "5.5",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-1104"
+                ]
+              }
+            },
+            {
+              "id": "QSC-ALG-0006",
+              "name": "QSCALG0006",
+              "shortDescription": {
+                "text": "Broken hash functions (MD5, SHA-1)"
+              },
+              "fullDescription": {
+                "text": "MD5 and SHA-1 are broken by classical collision attacks today, independent of quantum computing."
+              },
+              "help": {
+                "text": "Forged certificates, signatures and integrity checks. Fix regardless of the quantum timeline.\n\nFix: Use SHA-384 or SHA3-384 (CNSA 2.0); SHA-256 is acceptable outside CNSA 2.0 scope.",
+                "markdown": "**Risk:** Forged certificates, signatures and integrity checks. Fix regardless of the quantum timeline.\n\n**Fix:** Use SHA-384 or SHA3-384 (CNSA 2.0); SHA-256 is acceptable outside CNSA 2.0 scope.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-ALG-0006)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-ALG-0006",
+              "properties": {
+                "security-severity": "8.0",
+                "regulations": [
+                  "NSA CNSA 2.0",
+                  "EU DORA",
+                  "CERT-In CBOM guidelines"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-classical",
+                  "CWE-328"
+                ]
+              }
+            },
+            {
+              "id": "QSC-LIB-0202",
+              "name": "QSCLIB0202",
+              "shortDescription": {
+                "text": "Java runtime older than JDK 24 (no ML-KEM / ML-DSA)"
+              },
+              "fullDescription": {
+                "text": "ML-KEM (JEP 496) and ML-DSA (JEP 497) arrived in JDK 24. Earlier runtimes need Bouncy Castle 1.79+ for PQC."
+              },
+              "help": {
+                "text": "The application can't adopt PQC without a runtime or provider change.\n\nFix: Plan the move to the next LTS with PQC (JDK 25 LTS), or add Bouncy Castle 1.79+ as a provider meanwhile.",
+                "markdown": "**Risk:** The application can't adopt PQC without a runtime or provider change.\n\n**Fix:** Plan the move to the next LTS with PQC (JDK 25 LTS), or add Bouncy Castle 1.79+ as a provider meanwhile.\n\nReadiness: Upgrade required\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-LIB-0202)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-LIB-0202",
+              "properties": {
+                "security-severity": "5.5",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-1104"
+                ]
+              }
+            },
+            {
+              "id": "QSC-PROTO-0104",
+              "name": "QSCPROTO0104",
+              "shortDescription": {
+                "text": "JWT / JOSE tokens signed with RSA or ECDSA (RS256, PS256, ES256, EdDSA)"
+              },
+              "fullDescription": {
+                "text": "JWT signing algorithms in production use are all quantum-vulnerable. ML-DSA for JOSE and COSE is now RFC 9964 (May 2026), but JWT libraries and identity providers have not adopted it yet."
+              },
+              "help": {
+                "text": "Token forgery once a CRQC exists. No harvest-now exposure, because tokens are short-lived.\n\nFix: Waiting for libraries and identity providers to adopt RFC 9964: build crypto-agility now so the algorithm can be switched by configuration.",
+                "markdown": "**Risk:** Token forgery once a CRQC exists. No harvest-now exposure, because tokens are short-lived.\n\n**Fix:** Waiting for libraries and identity providers to adopt RFC 9964: build crypto-agility now so the algorithm can be switched by configuration.\n\nReadiness: Waiting for provider\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-PROTO-0104)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-PROTO-0104",
+              "properties": {
+                "security-severity": "5.5",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-327"
+                ]
+              }
+            },
+            {
+              "id": "QSC-LIB-0207",
+              "name": "QSCLIB0207",
+              "shortDescription": {
+                "text": "Python crypto library without post-quantum algorithms"
+              },
+              "fullDescription": {
+                "text": "PyCryptodome, rsa, ecdsa and older pyca/cryptography releases provide only classical public-key algorithms. pycrypto is abandoned."
+              },
+              "help": {
+                "text": "No in-library PQC path; RSA and ECDSA usage stays quantum-vulnerable.\n\nFix: Standardise on pyca/cryptography 50+ (ML-KEM-768/1024, ML-DSA-44/65/87) for app-level crypto, and on OpenSSL 3.5+ for hybrid TLS.",
+                "markdown": "**Risk:** No in-library PQC path; RSA and ECDSA usage stays quantum-vulnerable.\n\n**Fix:** Standardise on pyca/cryptography 50+ (ML-KEM-768/1024, ML-DSA-44/65/87) for app-level crypto, and on OpenSSL 3.5+ for hybrid TLS.\n\nReadiness: Fix available\n\n[Full advisory](https://quantumsafecryptography.com/advisories/QSC-LIB-0207)"
+              },
+              "helpUri": "https://quantumsafecryptography.com/advisories/QSC-LIB-0207",
+              "properties": {
+                "security-severity": "5.5",
+                "regulations": [
+                  "NIST IR 8547",
+                  "NSA CNSA 2.0",
+                  "US NSM-10 / OMB M-23-02",
+                  "EU PQC roadmap",
+                  "EU DORA",
+                  "UK NCSC PQC timelines",
+                  "Australia ASD ISM",
+                  "Canada CCCS roadmap",
+                  "India DST quantum-safe roadmap",
+                  "RBI Q-SAFE",
+                  "CERT-In CBOM guidelines",
+                  "SAMA quantum circular",
+                  "MAS quantum advisory",
+                  "G7 Cyber Expert Group"
+                ],
+                "tags": [
+                  "security",
+                  "cryptography",
+                  "post-quantum",
+                  "quantum-shor",
+                  "CWE-1104"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "QSC-PROTO-0101",
+          "level": "error",
+          "message": {
+            "text": "nginx ssl_ecdh_curve without hybrid post-quantum group (prime256v1) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/nginx.conf"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "cf0f2c00701c1041"
+          },
+          "properties": {
+            "severity": "critical",
+            "readiness": "fix-available",
+            "algorithm": "ECDH",
+            "detector": "config",
+            "qscRule": "nginx-ecdh-curve-classical"
+          }
+        },
+        {
+          "ruleId": "QSC-PROTO-0103",
+          "level": "error",
+          "message": {
+            "text": "SSH KexAlgorithms without post-quantum hybrid (diffie-hellman-group14-sha256,ecdh-sha2-nistp256) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/sshd_config"
+                },
+                "region": {
+                  "startLine": 4
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "39e070d4b5d07a82"
+          },
+          "properties": {
+            "severity": "critical",
+            "readiness": "fix-available",
+            "algorithm": "ECDH",
+            "detector": "config",
+            "qscRule": "sshd-kex-classical"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0003",
+          "level": "error",
+          "message": {
+            "text": "Key pair generation (DH) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/SessionKeys.java"
+                },
+                "region": {
+                  "startLine": 19
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "00ae338f50c5c1e7"
+          },
+          "properties": {
+            "severity": "critical",
+            "readiness": "fix-available",
+            "algorithm": "DH",
+            "detector": "source",
+            "qscRule": "jvm-jca-keypairgenerator"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0003",
+          "level": "error",
+          "message": {
+            "text": "Key agreement (DH) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/SessionKeys.java"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "e198b4b01ae71be6"
+          },
+          "properties": {
+            "severity": "critical",
+            "readiness": "fix-available",
+            "algorithm": "DH",
+            "detector": "source",
+            "qscRule": "jvm-jca-keyagreement"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0001",
+          "level": "error",
+          "message": {
+            "text": "Asymmetric encryption (RSA) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/SessionKeys.java"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "cd91bf7edbf7d710"
+          },
+          "properties": {
+            "severity": "critical",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "jvm-jca-cipher-rsa"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0001",
+          "level": "error",
+          "message": {
+            "text": "RSA encryption (publicEncrypt) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/server.js"
+                },
+                "region": {
+                  "startLine": 16
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "ab8112eb25d53c05"
+          },
+          "properties": {
+            "severity": "critical",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "js-node-rsa-crypt"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0003",
+          "level": "error",
+          "message": {
+            "text": "ECDH key exchange \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/auth_service.py"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "1c675f88f5cb7b42"
+          },
+          "properties": {
+            "severity": "critical",
+            "readiness": "fix-available",
+            "algorithm": "ECDH",
+            "detector": "source",
+            "qscRule": "py-crypto-ecdh"
+          }
+        },
+        {
+          "ruleId": "QSC-PROTO-0105",
+          "level": "error",
+          "message": {
+            "text": "Certificate key RSA 2048-bit, signed with sha256WithRSAEncryption, expires 2036-12-13 \u2014 O=Example Payments (sample),CN=payments.example.com \u2014 Waiting for standard"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "certs/server.crt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "0c62464b44353999"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "standard-pending",
+            "algorithm": "RSA",
+            "detector": "artifact",
+            "qscRule": "artifact-rsa-signature"
+          }
+        },
+        {
+          "ruleId": "QSC-PROTO-0102",
+          "level": "error",
+          "message": {
+            "text": "nginx ssl_protocols allows TLSv1 \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/nginx.conf"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "c42dd91393c385ee"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "TLS-LEGACY",
+            "detector": "config",
+            "qscRule": "nginx-protocols-legacy"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0002",
+          "level": "error",
+          "message": {
+            "text": "SSH host key type rsa \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/sshd_config"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "d7a8906d99a632a3"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "config",
+            "qscRule": "sshd-hostkey-file"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "SSH host key type ecdsa \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/sshd_config"
+                },
+                "region": {
+                  "startLine": 3
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "f3920b7f78e194b6"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "ECDSA",
+            "detector": "config",
+            "qscRule": "sshd-hostkey-file"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0001",
+          "level": "error",
+          "message": {
+            "text": "RSA key generation 3072 \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/signer.go"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "367d564cebc6b9f2"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "go-rsa-generatekey"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0002",
+          "level": "error",
+          "message": {
+            "text": "RSA signature (SignPKCS1v15) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/signer.go"
+                },
+                "region": {
+                  "startLine": 22
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "e1e643bb76bbdd1c"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "go-rsa-sign"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (GenerateKey) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/signer.go"
+                },
+                "region": {
+                  "startLine": 26
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "04cc2aae27d5ffb8"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "ECDSA",
+            "detector": "source",
+            "qscRule": "go-ecdsa"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "ECDSA (SignASN1) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "go/signer.go"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "3d619d50efaf6d9e"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "ECDSA",
+            "detector": "source",
+            "qscRule": "go-ecdsa"
+          }
+        },
+        {
+          "ruleId": "QSC-LIB-0205",
+          "level": "error",
+          "message": {
+            "text": "org.bouncycastle:bcprov-jdk15on@1.70 \u2014 crypto provider (legacy artefact) without post-quantum algorithms \u2014 Upgrade required"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/pom.xml"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "abb8e080a9122455"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "upgrade-required",
+            "algorithm": "RSA",
+            "detector": "dependency",
+            "qscRule": "dep-maven-org.bouncycastle-bcprov-jdk15on"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0001",
+          "level": "error",
+          "message": {
+            "text": "Key pair generation (RSA) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/TokenSigner.java"
+                },
+                "region": {
+                  "startLine": 21
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "26edd227278b0016"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "jvm-jca-keypairgenerator"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "Key pair generation (EC) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/TokenSigner.java"
+                },
+                "region": {
+                  "startLine": 25
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "18e20d4c4d2c1417"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "EC",
+            "detector": "source",
+            "qscRule": "jvm-jca-keypairgenerator"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0002",
+          "level": "error",
+          "message": {
+            "text": "Digital signature (SHA256withRSA) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/TokenSigner.java"
+                },
+                "region": {
+                  "startLine": 31
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "c8153e05a6bde104"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "jvm-jca-signature"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "Digital signature (SHA256withECDSA) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/TokenSigner.java"
+                },
+                "region": {
+                  "startLine": 38
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "3e29716d9fd7c4ef"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "ECDSA",
+            "detector": "source",
+            "qscRule": "jvm-jca-signature"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0006",
+          "level": "error",
+          "message": {
+            "text": "Weak hash function (SHA-1) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/src/main/java/com/example/payments/TokenSigner.java"
+                },
+                "region": {
+                  "startLine": 45
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "b5840e2e89b55706"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "SHA-1",
+            "detector": "source",
+            "qscRule": "jvm-jca-messagedigest-weak"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0001",
+          "level": "error",
+          "message": {
+            "text": "node-forge@1.3.0 \u2014 crypto / PKI in JS without post-quantum algorithms \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/package.json"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "852bbf6e8265fb7c"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "dependency",
+            "qscRule": "dep-npm-node-forge"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "Key pair generation (ec) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/server.js"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "652c106aeeeecadd"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "EC",
+            "detector": "source",
+            "qscRule": "js-node-generatekeypair"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0001",
+          "level": "error",
+          "message": {
+            "text": "Key pair generation (rsa) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/server.js"
+                },
+                "region": {
+                  "startLine": 9
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "8b12f729a239bb43"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "js-node-generatekeypair"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0006",
+          "level": "error",
+          "message": {
+            "text": "Weak hash (sha1) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/server.js"
+                },
+                "region": {
+                  "startLine": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "f26309be59bc3dd8"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "SHA-1",
+            "detector": "source",
+            "qscRule": "js-node-hash-weak"
+          }
+        },
+        {
+          "ruleId": "QSC-PROTO-0102",
+          "level": "error",
+          "message": {
+            "text": "Legacy TLS minimum version (TLSv1) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/server.js"
+                },
+                "region": {
+                  "startLine": 28
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "f3dda513426db652"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "TLS-LEGACY",
+            "detector": "source",
+            "qscRule": "js-tls-minversion-legacy"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0001",
+          "level": "error",
+          "message": {
+            "text": "RSA key generation 2048 \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/auth_service.py"
+                },
+                "region": {
+                  "startLine": 11
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "5e3f52dc3f6360c9"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "py-crypto-rsa-generate"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "Ed25519 signature key \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/auth_service.py"
+                },
+                "region": {
+                  "startLine": 12
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "03c7083da7c8c563"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "EdDSA",
+            "detector": "source",
+            "qscRule": "py-crypto-eddsa"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0004",
+          "level": "error",
+          "message": {
+            "text": "Elliptic-curve key generation (SECP256R1) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/auth_service.py"
+                },
+                "region": {
+                  "startLine": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "75dc27ab6a34d17d"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "EC",
+            "detector": "source",
+            "qscRule": "py-crypto-ec-generate"
+          }
+        },
+        {
+          "ruleId": "QSC-ALG-0006",
+          "level": "error",
+          "message": {
+            "text": "Weak hash (md5) \u2014 Fix available"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/auth_service.py"
+                },
+                "region": {
+                  "startLine": 29
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "6e1e584d4656d64c"
+          },
+          "properties": {
+            "severity": "high",
+            "readiness": "fix-available",
+            "algorithm": "MD5",
+            "detector": "source",
+            "qscRule": "py-hashlib-weak"
+          }
+        },
+        {
+          "ruleId": "QSC-LIB-0202",
+          "level": "warning",
+          "message": {
+            "text": "Java 17 \u2014 native post-quantum algorithms need Java 24+ \u2014 Upgrade required"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "java/pom.xml"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "3ca43950dc2e4fa8"
+          },
+          "properties": {
+            "severity": "medium",
+            "readiness": "upgrade-required",
+            "algorithm": null,
+            "detector": "dependency",
+            "qscRule": "runtime-java-jdk"
+          }
+        },
+        {
+          "ruleId": "QSC-PROTO-0104",
+          "level": "warning",
+          "message": {
+            "text": "jsonwebtoken@8.5.1 \u2014 JWT with quantum-vulnerable algorithms; the post-quantum standard exists but this library lacks it \u2014 Waiting for provider"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "node/package.json"
+                },
+                "region": {
+                  "startLine": 8
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "0dfc877ee471c7ea"
+          },
+          "properties": {
+            "severity": "medium",
+            "readiness": "provider-pending",
+            "algorithm": "RSA",
+            "detector": "dependency",
+            "qscRule": "dep-npm-jsonwebtoken"
+          }
+        },
+        {
+          "ruleId": "QSC-PROTO-0104",
+          "level": "warning",
+          "message": {
+            "text": "JWT signed with RS256 \u2014 Waiting for provider"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/auth_service.py"
+                },
+                "region": {
+                  "startLine": 17
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "67bc57e8678c2194"
+          },
+          "properties": {
+            "severity": "medium",
+            "readiness": "provider-pending",
+            "algorithm": "RSA",
+            "detector": "source",
+            "qscRule": "py-jwt-alg"
+          }
+        },
+        {
+          "ruleId": "QSC-LIB-0207",
+          "level": "warning",
+          "message": {
+            "text": "cryptography@41.0.0 \u2014 post-quantum support needs 50.0+ (crypto library) \u2014 Upgrade required"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/requirements.txt"
+                },
+                "region": {
+                  "startLine": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "b5afd27549f42ac0"
+          },
+          "properties": {
+            "severity": "medium",
+            "readiness": "upgrade-required",
+            "algorithm": "RSA",
+            "detector": "dependency",
+            "qscRule": "dep-pypi-cryptography"
+          }
+        },
+        {
+          "ruleId": "QSC-PROTO-0104",
+          "level": "warning",
+          "message": {
+            "text": "PyJWT@2.8.0 \u2014 JWT with quantum-vulnerable algorithms; the post-quantum standard exists but this library lacks it \u2014 Waiting for provider"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "python/requirements.txt"
+                },
+                "region": {
+                  "startLine": 2
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "qscFingerprint/v1": "286073bcb28bb68b"
+          },
+          "properties": {
+            "severity": "medium",
+            "readiness": "provider-pending",
+            "algorithm": "RSA",
+            "detector": "dependency",
+            "qscRule": "dep-pypi-pyjwt"
+          }
+        }
+      ]
+    }
+  ]
+}

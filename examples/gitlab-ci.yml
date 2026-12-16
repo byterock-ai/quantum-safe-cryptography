@@ -1,0 +1,14 @@
+# Add to .gitlab-ci.yml. Set QSC_LICENSE_KEY (and optionally QSC_EVIDENCE_KEY) as masked CI/CD variables.
+# GitLab shows the SARIF findings in merge requests on Ultimate; the HTML report is kept as an artifact on every tier.
+quantum-safe-scan:
+  stage: test
+  image:
+    name: byterock/quantumsafecryptography:1
+    entrypoint: [""]
+  script:
+    - qsc scan . --format html,sarif,cbom,json --fail-on critical --no-live
+  artifacts:
+    when: always
+    expire_in: 90 days
+    paths:
+      - qsc-reports/

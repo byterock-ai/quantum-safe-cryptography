@@ -1,0 +1,26 @@
+# Copy to .github/workflows/quantum-safe.yml in your repository.
+# Needs a repository secret QSC_LICENSE_KEY (free 30-day key: https://quantumsafecryptography.com/get-key).
+name: Quantum-safe cryptography
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"   # every Monday, so new advisories reach unchanged code too
+
+permissions:
+  contents: read
+  security-events: write   # upload findings to the Security tab
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: byterock-ai/quantum-safe-cryptography@v1
+        with:
+          license-key: ${{ secrets.QSC_LICENSE_KEY }}
+          evidence-key: ${{ secrets.QSC_EVIDENCE_KEY }}   # optional: sign every run with one key
+          fail-on: critical

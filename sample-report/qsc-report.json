@@ -1,0 +1,1434 @@
+{
+  "schema": "qsc-scan/1",
+  "tool": {
+    "name": "quantum-safe-compliance",
+    "version": "1.0.4",
+    "knowledge_version": "2026.12.15.1",
+    "knowledge_source": "bundled",
+    "python": "3.13.18"
+  },
+  "scan": {
+    "root": "/src/sample-app",
+    "app_name": "Sample payments app",
+    "targets": [],
+    "clouds": [],
+    "images": [],
+    "imports": [],
+    "endpoints": [],
+    "started_at": "2026-12-16T14:46:34Z",
+    "duration_s": 1.31,
+    "license_holder": "Release Check \u00b7 ByteRock AI"
+  },
+  "summary": {
+    "total": 37,
+    "risky": 35,
+    "by_severity": {
+      "critical": 7,
+      "high": 23,
+      "medium": 5,
+      "low": 0,
+      "info": 2
+    },
+    "by_readiness": {
+      "fix-available": 28,
+      "standard-pending": 1,
+      "upgrade-required": 3,
+      "provider-pending": 3
+    },
+    "by_detector": {
+      "config": 5,
+      "source": 25,
+      "artifact": 1,
+      "dependency": 6
+    },
+    "in_test_code": 0,
+    "by_algorithm": {
+      "RSA": 16,
+      "ECDSA": 4,
+      "ECDH": 3,
+      "EC": 3,
+      "DH": 2,
+      "TLS-LEGACY": 2,
+      "SHA-1": 2,
+      "EdDSA": 1,
+      "MD5": 1,
+      "n/a": 1,
+      "ML-KEM": 1,
+      "AES": 1
+    },
+    "by_language": {
+      "java": 9,
+      "python": 6,
+      "javascript": 5,
+      "go": 5,
+      "ssh-config": 3,
+      "tls-config": 2,
+      "npm": 2,
+      "pypi": 2,
+      "maven": 1,
+      "java-jdk": 1
+    },
+    "by_advisory": {
+      "QSC-ALG-0004": 8,
+      "QSC-ALG-0001": 7,
+      "QSC-ALG-0003": 3,
+      "QSC-ALG-0002": 3,
+      "QSC-ALG-0006": 3,
+      "QSC-PROTO-0104": 3,
+      "QSC-PROTO-0102": 2,
+      "QSC-PROTO-0101": 1,
+      "QSC-PROTO-0103": 1,
+      "QSC-PROTO-0105": 1,
+      "QSC-LIB-0205": 1,
+      "QSC-LIB-0202": 1,
+      "QSC-LIB-0207": 1
+    },
+    "quantum_safe_assets": 1,
+    "readiness_score": 21,
+    "score_explained": "100 minus 4 per critical, 2 per high, 1 per medium and 0.25 per low finding (floor 0).",
+    "advisory_titles": {
+      "QSC-PROTO-0103": "SSH without post-quantum hybrid key exchange",
+      "QSC-PROTO-0105": "X.509 certificate or key with a quantum-vulnerable algorithm",
+      "QSC-PROTO-0102": "Legacy TLS/SSL protocol versions enabled (SSLv3, TLS 1.0, TLS 1.1)",
+      "QSC-LIB-0205": "Bouncy Castle version without final FIPS 203/204/205 algorithms",
+      "QSC-ALG-0006": "Broken hash functions (MD5, SHA-1)",
+      "QSC-ALG-0000": "Quantum-safe or quantum-resistant cryptography in use (inventory)",
+      "QSC-LIB-0202": "Java runtime older than JDK 24 (no ML-KEM / ML-DSA)",
+      "QSC-PROTO-0104": "JWT / JOSE tokens signed with RSA or ECDSA (RS256, PS256, ES256, EdDSA)",
+      "QSC-PROTO-0101": "TLS without hybrid post-quantum key exchange",
+      "QSC-ALG-0003": "Classical key agreement (ECDH, X25519, finite-field Diffie-Hellman)",
+      "QSC-LIB-0207": "Python crypto library without post-quantum algorithms",
+      "QSC-ALG-0001": "RSA used for encryption or key transport (harvest-now-decrypt-later exposure)",
+      "QSC-ALG-0002": "RSA digital signatures",
+      "QSC-ALG-0004": "Elliptic-curve signatures (ECDSA, EdDSA, secp256k1)",
+      "QSC-ALG-0008": "Symmetric key or hash below CNSA 2.0 strength (AES-128/192, SHA-256)"
+    },
+    "regulations": [
+      {
+        "id": "nist-ir-8547",
+        "short": "NIST IR 8547",
+        "jurisdiction": "United States",
+        "body": "NIST",
+        "instrument": "NIST IR 8547 \u2014 Transition to Post-Quantum Cryptography Standards (final, 27 October 2026)",
+        "type": "advisory",
+        "applies_to": "US federal agencies; used as a benchmark by regulators and auditors worldwide",
+        "source": "https://csrc.nist.gov/pubs/ir/8547/final",
+        "findings": 32,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0102",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2030-12-31",
+          "what": "112-bit quantum-vulnerable algorithms deprecated"
+        }
+      },
+      {
+        "id": "us-nsa-cnsa-2",
+        "short": "NSA CNSA 2.0",
+        "jurisdiction": "United States",
+        "body": "NSA",
+        "instrument": "Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)",
+        "type": "binding",
+        "applies_to": "US National Security Systems, defence and their suppliers",
+        "source": "https://media.defense.gov/2022/Sep/07/2003071834/-1/-1/0/CSA_CNSA_2.0_ALGORITHMS_.PDF",
+        "findings": 33,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-ALG-0006",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2027",
+          "what": "Operating systems: support and prefer"
+        }
+      },
+      {
+        "id": "us-nsm-10-omb-m-23-02",
+        "short": "US NSM-10 / OMB M-23-02",
+        "jurisdiction": "United States",
+        "body": "White House / OMB",
+        "instrument": "National Security Memorandum 10 (May 2022); OMB M-23-02 (Nov 2022); Quantum Computing Cybersecurity Preparedness Act (Dec 2022)",
+        "type": "binding",
+        "applies_to": "US federal agencies and, through procurement, their suppliers",
+        "source": "https://www.whitehouse.gov/wp-content/uploads/2022/11/M-23-02-M-Memo-on-Migrating-to-Post-Quantum-Cryptography.pdf",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2035",
+          "what": "NSM-10 goal: mitigate as much quantum risk as feasible"
+        }
+      },
+      {
+        "id": "eu-pqc-roadmap",
+        "short": "EU PQC roadmap",
+        "jurisdiction": "European Union",
+        "body": "NIS Cooperation Group (EU Member States, European Commission, ENISA)",
+        "instrument": "Coordinated Implementation Roadmap for the transition to post-quantum cryptography (June 2025)",
+        "type": "advisory",
+        "applies_to": "EU Member States, operators of essential services, their suppliers",
+        "source": "https://digital-strategy.ec.europa.eu/en/library/coordinated-implementation-roadmap-transition-post-quantum-cryptography",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2026-12-31",
+          "what": "First steps: national plans, inventories, awareness"
+        }
+      },
+      {
+        "id": "eu-dora",
+        "short": "EU DORA",
+        "jurisdiction": "European Union",
+        "body": "European Parliament & Council; ESAs",
+        "instrument": "DORA (Regulation (EU) 2022/2554) and RTS on ICT risk management (Delegated Regulation 2024/1774)",
+        "type": "binding",
+        "applies_to": "EU banks, insurers, investment firms, payment institutions, and their critical ICT providers",
+        "source": "https://eur-lex.europa.eu/eli/reg_del/2024/1774/oj",
+        "findings": 35,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-ALG-0006",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0102",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": null
+      },
+      {
+        "id": "uk-ncsc-pqc",
+        "short": "UK NCSC PQC timelines",
+        "jurisdiction": "United Kingdom",
+        "body": "National Cyber Security Centre",
+        "instrument": "Timelines for migration to post-quantum cryptography (March 2025)",
+        "type": "advisory",
+        "applies_to": "UK organisations, critical national infrastructure and government",
+        "source": "https://www.ncsc.gov.uk/guidance/pqc-migration-timelines",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2028",
+          "what": "Discovery complete; initial migration plan"
+        }
+      },
+      {
+        "id": "au-asd-ism",
+        "short": "Australia ASD ISM",
+        "jurisdiction": "Australia",
+        "body": "Australian Signals Directorate",
+        "instrument": "Information Security Manual / Planning for post-quantum cryptography",
+        "type": "supervisory",
+        "applies_to": "Australian government and critical infrastructure; widely used as a benchmark",
+        "source": "https://www.cyber.gov.au/business-government/secure-design/planning-for-post-quantum-cryptography",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2030-12-31",
+          "what": "Cease use of traditional asymmetric cryptography"
+        }
+      },
+      {
+        "id": "ca-cccs-roadmap",
+        "short": "Canada CCCS roadmap",
+        "jurisdiction": "Canada",
+        "body": "Canadian Centre for Cyber Security",
+        "instrument": "Roadmap for the migration to post-quantum cryptography for the Government of Canada (June 2025)",
+        "type": "advisory",
+        "applies_to": "Government of Canada; guidance for Canadian organisations",
+        "source": "https://www.cyber.gc.ca/en/guidance/roadmap-migration-post-quantum-cryptography-government-canada-itsm40001",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2031-12-31",
+          "what": "High-priority systems migrated"
+        }
+      },
+      {
+        "id": "in-dst-taskforce",
+        "short": "India DST quantum-safe roadmap",
+        "jurisdiction": "India",
+        "body": "Department of Science & Technology \u2014 task force under the National Quantum Mission",
+        "instrument": "Implementation of Quantum Safe Ecosystem in India (February 2026)",
+        "type": "advisory",
+        "applies_to": "Critical information infrastructure and enterprises in India; vendors supplying them",
+        "source": "https://dst.gov.in/sites/default/files/Report_TaskForce_PQMigration_4Feb26%20%28v1%29.pdf",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2027",
+          "what": "Critical sectors: crypto inventory, risk assessment, pilots"
+        }
+      },
+      {
+        "id": "in-cert-in-cbom",
+        "short": "CERT-In CBOM guidelines",
+        "jurisdiction": "India",
+        "body": "CERT-In",
+        "instrument": "Technical Guidelines on SBOM, QBOM & CBOM, AIBOM and HBOM (version 2.0, 9 July 2025)",
+        "type": "advisory",
+        "applies_to": "Government, public sector, essential services and software suppliers in India",
+        "source": "https://www.cert-in.org.in/",
+        "findings": 35,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-ALG-0006",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0102",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": null
+      },
+      {
+        "id": "in-rbi-qsafe",
+        "short": "RBI Q-SAFE",
+        "jurisdiction": "India",
+        "body": "Reserve Bank of India",
+        "instrument": "Quantum Secure and Adaptive Financial Ecosystem (Q-SAFE) Committee report (draft for comments, December 2026)",
+        "type": "supervisory",
+        "applies_to": "Banks, NBFCs, payment system operators regulated by RBI",
+        "source": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64154",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2026-12-22",
+          "what": "Public comments on the committee report close"
+        }
+      },
+      {
+        "id": "sa-sama-pqc",
+        "short": "SAMA quantum circular",
+        "jurisdiction": "Saudi Arabia",
+        "body": "Saudi Central Bank (SAMA)",
+        "instrument": "Circular 482021280, Enhancement of Operational Resilience to Address Quantum Computing Risks (27 August 2026)",
+        "type": "binding",
+        "applies_to": "SAMA-licensed banks, finance companies and payment service providers",
+        "source": "https://rulebook.sama.gov.sa/",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": {
+          "date": "2026-12-31",
+          "what": "Cryptographic asset inventory and classification"
+        }
+      },
+      {
+        "id": "sg-mas-advisory",
+        "short": "MAS quantum advisory",
+        "jurisdiction": "Singapore",
+        "body": "Monetary Authority of Singapore",
+        "instrument": "Advisory on addressing the cybersecurity risks associated with quantum (February 2024)",
+        "type": "supervisory",
+        "applies_to": "MAS-regulated financial institutions",
+        "source": "https://www.mas.gov.sg/regulation/circulars",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": null
+      },
+      {
+        "id": "g7-ceg-quantum",
+        "short": "G7 Cyber Expert Group",
+        "jurisdiction": "G7",
+        "body": "G7 Cyber Expert Group",
+        "instrument": "Statement on planning for quantum computing (September 2024); roadmap for the post-quantum transition in the financial sector (January 2026)",
+        "type": "advisory",
+        "applies_to": "Financial sector in G7 jurisdictions",
+        "source": "https://home.treasury.gov/system/files/136/G7-CEG-Quantum-Roadmap.pdf",
+        "findings": 30,
+        "advisories": [
+          "QSC-ALG-0001",
+          "QSC-ALG-0002",
+          "QSC-ALG-0003",
+          "QSC-ALG-0004",
+          "QSC-LIB-0202",
+          "QSC-LIB-0205",
+          "QSC-LIB-0207",
+          "QSC-PROTO-0101",
+          "QSC-PROTO-0103",
+          "QSC-PROTO-0104",
+          "QSC-PROTO-0105"
+        ],
+        "next_milestone": null
+      }
+    ]
+  },
+  "notes": [
+    "walked 13 files (4 manifests, 1 key/cert files)"
+  ],
+  "findings": [
+    {
+      "rule_id": "nginx-ecdh-curve-classical",
+      "detector": "config",
+      "title": "nginx ssl_ecdh_curve without hybrid post-quantum group (prime256v1)",
+      "severity": "critical",
+      "advisory_id": "QSC-PROTO-0101",
+      "readiness": "fix-available",
+      "location": {
+        "path": "config/nginx.conf",
+        "line": 11,
+        "column": 1,
+        "snippet": "ssl_ecdh_curve prime256v1;",
+        "target": null
+      },
+      "algorithm": "ECDH",
+      "usage": "kex",
+      "quantum_threat": "shor",
+      "language": "tls-config",
+      "evidence": "    ssl_ecdh_curve prime256v1;",
+      "confidence": "high",
+      "extra": {
+        "fix_id": "tls-groups",
+        "groups": "prime256v1"
+      },
+      "fingerprint": "cf0f2c00701c1041"
+    },
+    {
+      "rule_id": "sshd-kex-classical",
+      "detector": "config",
+      "title": "SSH KexAlgorithms without post-quantum hybrid (diffie-hellman-group14-sha256,ecdh-sha2-nistp256)",
+      "severity": "critical",
+      "advisory_id": "QSC-PROTO-0103",
+      "readiness": "fix-available",
+      "location": {
+        "path": "config/sshd_config",
+        "line": 4,
+        "column": 1,
+        "snippet": "KexAlgorithms diffie-hellman-group14-sha256,ecdh-sha2-nistp256",
+        "target": null
+      },
+      "algorithm": "ECDH",
+      "usage": "kex",
+      "quantum_threat": "shor",
+      "language": "ssh-config",
+      "evidence": "KexAlgorithms diffie-hellman-group14-sha256,ecdh-sha2-nistp256",
+      "confidence": "high",
+      "extra": {
+        "fix_id": "sshd-kex",
+        "groups": "diffie-hellman-group14-sha256,ecdh-sha2-nistp256"
+      },
+      "fingerprint": "39e070d4b5d07a82"
+    },
+    {
+      "rule_id": "jvm-jca-keypairgenerator",
+      "detector": "source",
+      "title": "Key pair generation (DH)",
+      "severity": "critical",
+      "advisory_id": "QSC-ALG-0003",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/SessionKeys.java",
+        "line": 19,
+        "column": 31,
+        "snippet": "KeyPairGenerator dh = KeyPairGenerator.getInstance(\"DH\");",
+        "target": null
+      },
+      "algorithm": "DH",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "java",
+      "evidence": "KeyPairGenerator.getInstance(\"DH\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "00ae338f50c5c1e7"
+    },
+    {
+      "rule_id": "jvm-jca-keyagreement",
+      "detector": "source",
+      "title": "Key agreement (DH)",
+      "severity": "critical",
+      "advisory_id": "QSC-ALG-0003",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/SessionKeys.java",
+        "line": 22,
+        "column": 27,
+        "snippet": "KeyAgreement ka = KeyAgreement.getInstance(\"DH\");",
+        "target": null
+      },
+      "algorithm": "DH",
+      "usage": "kex",
+      "quantum_threat": "shor",
+      "language": "java",
+      "evidence": "KeyAgreement.getInstance(\"DH\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "e198b4b01ae71be6"
+    },
+    {
+      "rule_id": "jvm-jca-cipher-rsa",
+      "detector": "source",
+      "title": "Asymmetric encryption (RSA)",
+      "severity": "critical",
+      "advisory_id": "QSC-ALG-0001",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/SessionKeys.java",
+        "line": 29,
+        "column": 22,
+        "snippet": "Cipher rsa = Cipher.getInstance(\"RSA/ECB/PKCS1Padding\");",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "pke",
+      "quantum_threat": "shor",
+      "language": "java",
+      "evidence": "Cipher.getInstance(\"RSA/",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "cd91bf7edbf7d710"
+    },
+    {
+      "rule_id": "js-node-rsa-crypt",
+      "detector": "source",
+      "title": "RSA encryption (publicEncrypt)",
+      "severity": "critical",
+      "advisory_id": "QSC-ALG-0001",
+      "readiness": "fix-available",
+      "location": {
+        "path": "node/server.js",
+        "line": 16,
+        "column": 17,
+        "snippet": "return crypto.publicEncrypt({ key: rsaPub, oaepHash: \"sha256\" }, Buffer.from(JSON.stringify(record)));",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "pke",
+      "quantum_threat": "shor",
+      "language": "javascript",
+      "evidence": "publicEncrypt(",
+      "confidence": "medium",
+      "extra": {},
+      "fingerprint": "ab8112eb25d53c05"
+    },
+    {
+      "rule_id": "py-crypto-ecdh",
+      "detector": "source",
+      "title": "ECDH key exchange",
+      "severity": "critical",
+      "advisory_id": "QSC-ALG-0003",
+      "readiness": "fix-available",
+      "location": {
+        "path": "python/auth_service.py",
+        "line": 25,
+        "column": 32,
+        "snippet": "return DEVICE_KEY.exchange(ec.ECDH(), peer_public_key)",
+        "target": null
+      },
+      "algorithm": "ECDH",
+      "usage": "kex",
+      "quantum_threat": "shor",
+      "language": "python",
+      "evidence": "ec.ECDH()",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "1c675f88f5cb7b42"
+    },
+    {
+      "rule_id": "artifact-rsa-signature",
+      "detector": "artifact",
+      "title": "Certificate key RSA 2048-bit, signed with sha256WithRSAEncryption, expires 2036-12-13 \u2014 O=Example Payments (sample),CN=payments.example.com",
+      "severity": "high",
+      "advisory_id": "QSC-PROTO-0105",
+      "readiness": "standard-pending",
+      "location": {
+        "path": "certs/server.crt",
+        "line": 1,
+        "column": null,
+        "snippet": "Certificate key RSA 2048-bit, signed with sha256WithRSAEncryption, expires 2036-12-13 \u2014 O=Example Payments (sample),CN=payments.example.com",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": null,
+      "evidence": "Certificate key RSA 2048-bit, signed with sha256WithRSAEncryption, expires 2036-12-13 \u2014 O=Example Payments (sample),CN=payments.example.com",
+      "confidence": "high",
+      "extra": {
+        "subject": "O=Example Payments (sample),CN=payments.example.com",
+        "not_after": "2036-12-13",
+        "signature_algorithm": "sha256WithRSAEncryption",
+        "self_signed": true,
+        "key_bits": 2048
+      },
+      "fingerprint": "0c62464b44353999"
+    },
+    {
+      "rule_id": "nginx-protocols-legacy",
+      "detector": "config",
+      "title": "nginx ssl_protocols allows TLSv1",
+      "severity": "high",
+      "advisory_id": "QSC-PROTO-0102",
+      "readiness": "fix-available",
+      "location": {
+        "path": "config/nginx.conf",
+        "line": 9,
+        "column": 1,
+        "snippet": "ssl_protocols TLSv1 TLSv1.1 TLSv1.2;",
+        "target": null
+      },
+      "algorithm": "TLS-LEGACY",
+      "usage": "protocol",
+      "quantum_threat": "classical",
+      "language": "tls-config",
+      "evidence": "    ssl_protocols TLSv1",
+      "confidence": "high",
+      "extra": {
+        "fix_id": "nginx-protocols"
+      },
+      "fingerprint": "c42dd91393c385ee"
+    },
+    {
+      "rule_id": "sshd-hostkey-file",
+      "detector": "config",
+      "title": "SSH host key type rsa",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0002",
+      "readiness": "fix-available",
+      "location": {
+        "path": "config/sshd_config",
+        "line": 2,
+        "column": 1,
+        "snippet": "HostKey /etc/ssh/ssh_host_rsa_key",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "ssh-config",
+      "evidence": "HostKey /etc/ssh/ssh_host_rsa_key",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "d7a8906d99a632a3"
+    },
+    {
+      "rule_id": "sshd-hostkey-file",
+      "detector": "config",
+      "title": "SSH host key type ecdsa",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "config/sshd_config",
+        "line": 3,
+        "column": 1,
+        "snippet": "HostKey /etc/ssh/ssh_host_ecdsa_key",
+        "target": null
+      },
+      "algorithm": "ECDSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "ssh-config",
+      "evidence": "HostKey /etc/ssh/ssh_host_ecdsa_key",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "f3920b7f78e194b6"
+    },
+    {
+      "rule_id": "go-rsa-generatekey",
+      "detector": "source",
+      "title": "RSA key generation 3072",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0001",
+      "readiness": "fix-available",
+      "location": {
+        "path": "go/signer.go",
+        "line": 17,
+        "column": 14,
+        "snippet": "key, err := rsa.GenerateKey(rand.Reader, 3072)",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "go",
+      "evidence": "rsa.GenerateKey(rand.Reader, 3072",
+      "confidence": "high",
+      "extra": {
+        "key_bits": 3072
+      },
+      "fingerprint": "367d564cebc6b9f2"
+    },
+    {
+      "rule_id": "go-rsa-sign",
+      "detector": "source",
+      "title": "RSA signature (SignPKCS1v15)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0002",
+      "readiness": "fix-available",
+      "location": {
+        "path": "go/signer.go",
+        "line": 22,
+        "column": 9,
+        "snippet": "return rsa.SignPKCS1v15(rand.Reader, key, crypto.SHA256, digest[:])",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "go",
+      "evidence": "rsa.SignPKCS1v15(",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "e1e643bb76bbdd1c"
+    },
+    {
+      "rule_id": "go-ecdsa",
+      "detector": "source",
+      "title": "ECDSA (GenerateKey)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "go/signer.go",
+        "line": 26,
+        "column": 14,
+        "snippet": "key, err := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)",
+        "target": null
+      },
+      "algorithm": "ECDSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "go",
+      "evidence": "ecdsa.GenerateKey(",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "04cc2aae27d5ffb8"
+    },
+    {
+      "rule_id": "go-ecdsa",
+      "detector": "source",
+      "title": "ECDSA (SignASN1)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "go/signer.go",
+        "line": 31,
+        "column": 9,
+        "snippet": "return ecdsa.SignASN1(rand.Reader, key, digest[:])",
+        "target": null
+      },
+      "algorithm": "ECDSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "go",
+      "evidence": "ecdsa.SignASN1(",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "3d619d50efaf6d9e"
+    },
+    {
+      "rule_id": "dep-maven-org.bouncycastle-bcprov-jdk15on",
+      "detector": "dependency",
+      "title": "org.bouncycastle:bcprov-jdk15on@1.70 \u2014 crypto provider (legacy artefact) without post-quantum algorithms",
+      "severity": "high",
+      "advisory_id": "QSC-LIB-0205",
+      "readiness": "upgrade-required",
+      "location": {
+        "path": "java/pom.xml",
+        "line": 12,
+        "column": null,
+        "snippet": "org.bouncycastle:bcprov-jdk15on@1.70",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "library",
+      "quantum_threat": "shor",
+      "language": "maven",
+      "evidence": "org.bouncycastle:bcprov-jdk15on@1.70",
+      "confidence": "high",
+      "extra": {
+        "package": "org.bouncycastle:bcprov-jdk15on",
+        "version": "1.70",
+        "ecosystem": "maven",
+        "role": "crypto provider (legacy artefact)",
+        "pqc": "none",
+        "pqc_since": null,
+        "algorithms": [
+          "RSA",
+          "ECDSA",
+          "ECDH"
+        ],
+        "notes": "Retired artefact line; move to bcprov-jdk18on 1.79+"
+      },
+      "fingerprint": "abb8e080a9122455"
+    },
+    {
+      "rule_id": "jvm-jca-keypairgenerator",
+      "detector": "source",
+      "title": "Key pair generation (RSA)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0001",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/TokenSigner.java",
+        "line": 21,
+        "column": 32,
+        "snippet": "KeyPairGenerator rsa = KeyPairGenerator.getInstance(\"RSA\");",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "java",
+      "evidence": "KeyPairGenerator.getInstance(\"RSA\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "26edd227278b0016"
+    },
+    {
+      "rule_id": "jvm-jca-keypairgenerator",
+      "detector": "source",
+      "title": "Key pair generation (EC)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/TokenSigner.java",
+        "line": 25,
+        "column": 31,
+        "snippet": "KeyPairGenerator ec = KeyPairGenerator.getInstance(\"EC\");",
+        "target": null
+      },
+      "algorithm": "EC",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "java",
+      "evidence": "KeyPairGenerator.getInstance(\"EC\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "18e20d4c4d2c1417"
+    },
+    {
+      "rule_id": "jvm-jca-signature",
+      "detector": "source",
+      "title": "Digital signature (SHA256withRSA)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0002",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/TokenSigner.java",
+        "line": 31,
+        "column": 23,
+        "snippet": "Signature s = Signature.getInstance(\"SHA256withRSA\");",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "java",
+      "evidence": "Signature.getInstance(\"SHA256withRSA\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "c8153e05a6bde104"
+    },
+    {
+      "rule_id": "jvm-jca-signature",
+      "detector": "source",
+      "title": "Digital signature (SHA256withECDSA)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/TokenSigner.java",
+        "line": 38,
+        "column": 23,
+        "snippet": "Signature s = Signature.getInstance(\"SHA256withECDSA\");",
+        "target": null
+      },
+      "algorithm": "ECDSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "java",
+      "evidence": "Signature.getInstance(\"SHA256withECDSA\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "3e29716d9fd7c4ef"
+    },
+    {
+      "rule_id": "jvm-jca-messagedigest-weak",
+      "detector": "source",
+      "title": "Weak hash function (SHA-1)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0006",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/TokenSigner.java",
+        "line": 45,
+        "column": 30,
+        "snippet": "MessageDigest sha1 = MessageDigest.getInstance(\"SHA-1\");",
+        "target": null
+      },
+      "algorithm": "SHA-1",
+      "usage": "hash",
+      "quantum_threat": "classical",
+      "language": "java",
+      "evidence": "MessageDigest.getInstance(\"SHA-1\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "b5840e2e89b55706"
+    },
+    {
+      "rule_id": "dep-npm-node-forge",
+      "detector": "dependency",
+      "title": "node-forge@1.3.0 \u2014 crypto / PKI in JS without post-quantum algorithms",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0001",
+      "readiness": "fix-available",
+      "location": {
+        "path": "node/package.json",
+        "line": 9,
+        "column": null,
+        "snippet": "node-forge@1.3.0",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "library",
+      "quantum_threat": "shor",
+      "language": "npm",
+      "evidence": "node-forge@1.3.0",
+      "confidence": "high",
+      "extra": {
+        "package": "node-forge",
+        "version": "1.3.0",
+        "ecosystem": "npm",
+        "role": "crypto / PKI in JS",
+        "pqc": "none",
+        "pqc_since": null,
+        "algorithms": [
+          "RSA"
+        ],
+        "notes": null
+      },
+      "fingerprint": "852bbf6e8265fb7c"
+    },
+    {
+      "rule_id": "js-node-generatekeypair",
+      "detector": "source",
+      "title": "Key pair generation (ec)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "node/server.js",
+        "line": 8,
+        "column": 38,
+        "snippet": "const { privateKey: ecKey } = crypto.generateKeyPairSync(\"ec\", { namedCurve: \"prime256v1\" });",
+        "target": null
+      },
+      "algorithm": "EC",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "javascript",
+      "evidence": "generateKeyPairSync(\"ec\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "652c106aeeeecadd"
+    },
+    {
+      "rule_id": "js-node-generatekeypair",
+      "detector": "source",
+      "title": "Key pair generation (rsa)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0001",
+      "readiness": "fix-available",
+      "location": {
+        "path": "node/server.js",
+        "line": 9,
+        "column": 38,
+        "snippet": "const { publicKey: rsaPub } = crypto.generateKeyPairSync(\"rsa\", { modulusLength: 2048 });",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "javascript",
+      "evidence": "generateKeyPairSync(\"rsa\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "8b12f729a239bb43"
+    },
+    {
+      "rule_id": "js-node-hash-weak",
+      "detector": "source",
+      "title": "Weak hash (sha1)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0006",
+      "readiness": "fix-available",
+      "location": {
+        "path": "node/server.js",
+        "line": 20,
+        "column": 17,
+        "snippet": "return crypto.createHash(\"sha1\").update(body).digest(\"hex\");",
+        "target": null
+      },
+      "algorithm": "SHA-1",
+      "usage": "hash",
+      "quantum_threat": "classical",
+      "language": "javascript",
+      "evidence": "createHash(\"sha1\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "f26309be59bc3dd8"
+    },
+    {
+      "rule_id": "js-tls-minversion-legacy",
+      "detector": "source",
+      "title": "Legacy TLS minimum version (TLSv1)",
+      "severity": "high",
+      "advisory_id": "QSC-PROTO-0102",
+      "readiness": "fix-available",
+      "location": {
+        "path": "node/server.js",
+        "line": 28,
+        "column": 7,
+        "snippet": "minVersion: \"TLSv1\",",
+        "target": null
+      },
+      "algorithm": "TLS-LEGACY",
+      "usage": "protocol",
+      "quantum_threat": "classical",
+      "language": "javascript",
+      "evidence": "minVersion: \"TLSv1\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "f3dda513426db652"
+    },
+    {
+      "rule_id": "py-crypto-rsa-generate",
+      "detector": "source",
+      "title": "RSA key generation 2048",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0001",
+      "readiness": "fix-available",
+      "location": {
+        "path": "python/auth_service.py",
+        "line": 11,
+        "column": 11,
+        "snippet": "RSA_KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "python",
+      "evidence": "rsa.generate_private_key(public_exponent=65537, key_size=2048",
+      "confidence": "high",
+      "extra": {
+        "key_bits": 2048
+      },
+      "fingerprint": "5e3f52dc3f6360c9"
+    },
+    {
+      "rule_id": "py-crypto-eddsa",
+      "detector": "source",
+      "title": "Ed25519 signature key",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "python/auth_service.py",
+        "line": 12,
+        "column": 23,
+        "snippet": "WEBHOOK_KEY = ed25519.Ed25519PrivateKey.generate()",
+        "target": null
+      },
+      "algorithm": "EdDSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "python",
+      "evidence": "Ed25519PrivateKey.generate(",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "03c7083da7c8c563"
+    },
+    {
+      "rule_id": "py-crypto-ec-generate",
+      "detector": "source",
+      "title": "Elliptic-curve key generation (SECP256R1)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0004",
+      "readiness": "fix-available",
+      "location": {
+        "path": "python/auth_service.py",
+        "line": 13,
+        "column": 14,
+        "snippet": "DEVICE_KEY = ec.generate_private_key(ec.SECP256R1())",
+        "target": null
+      },
+      "algorithm": "EC",
+      "usage": "keygen",
+      "quantum_threat": "shor",
+      "language": "python",
+      "evidence": "ec.generate_private_key(ec.SECP256R1",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "75dc27ab6a34d17d"
+    },
+    {
+      "rule_id": "py-hashlib-weak",
+      "detector": "source",
+      "title": "Weak hash (md5)",
+      "severity": "high",
+      "advisory_id": "QSC-ALG-0006",
+      "readiness": "fix-available",
+      "location": {
+        "path": "python/auth_service.py",
+        "line": 29,
+        "column": 12,
+        "snippet": "return hashlib.md5(password.encode()).hexdigest()",
+        "target": null
+      },
+      "algorithm": "MD5",
+      "usage": "hash",
+      "quantum_threat": "classical",
+      "language": "python",
+      "evidence": "hashlib.md5(",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "6e1e584d4656d64c"
+    },
+    {
+      "rule_id": "runtime-java-jdk",
+      "detector": "dependency",
+      "title": "Java 17 \u2014 native post-quantum algorithms need Java 24+",
+      "severity": "medium",
+      "advisory_id": "QSC-LIB-0202",
+      "readiness": "upgrade-required",
+      "location": {
+        "path": "java/pom.xml",
+        "line": null,
+        "column": null,
+        "snippet": "Java 17",
+        "target": null
+      },
+      "algorithm": null,
+      "usage": "runtime",
+      "quantum_threat": "shor",
+      "language": "java-jdk",
+      "evidence": "Java 17",
+      "confidence": "high",
+      "extra": {
+        "runtime": "Java",
+        "version": "17",
+        "pqc_since": "24"
+      },
+      "fingerprint": "3ca43950dc2e4fa8"
+    },
+    {
+      "rule_id": "dep-npm-jsonwebtoken",
+      "detector": "dependency",
+      "title": "jsonwebtoken@8.5.1 \u2014 JWT with quantum-vulnerable algorithms; the post-quantum standard exists but this library lacks it",
+      "severity": "medium",
+      "advisory_id": "QSC-PROTO-0104",
+      "readiness": "provider-pending",
+      "location": {
+        "path": "node/package.json",
+        "line": 8,
+        "column": null,
+        "snippet": "jsonwebtoken@8.5.1",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "library",
+      "quantum_threat": "shor",
+      "language": "npm",
+      "evidence": "jsonwebtoken@8.5.1",
+      "confidence": "high",
+      "extra": {
+        "package": "jsonwebtoken",
+        "version": "8.5.1",
+        "ecosystem": "npm",
+        "role": "JWT",
+        "pqc": "provider-pending",
+        "pqc_since": null,
+        "algorithms": [
+          "RSA",
+          "ECDSA"
+        ],
+        "notes": null
+      },
+      "fingerprint": "0dfc877ee471c7ea"
+    },
+    {
+      "rule_id": "py-jwt-alg",
+      "detector": "source",
+      "title": "JWT signed with RS256",
+      "severity": "medium",
+      "advisory_id": "QSC-PROTO-0104",
+      "readiness": "provider-pending",
+      "location": {
+        "path": "python/auth_service.py",
+        "line": 17,
+        "column": 50,
+        "snippet": "return jwt.encode({\"sub\": user_id}, RSA_KEY, algorithm=\"RS256\")",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "signature",
+      "quantum_threat": "shor",
+      "language": "python",
+      "evidence": "algorithm=\"RS256\"",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "67bc57e8678c2194"
+    },
+    {
+      "rule_id": "dep-pypi-cryptography",
+      "detector": "dependency",
+      "title": "cryptography@41.0.0 \u2014 post-quantum support needs 50.0+ (crypto library)",
+      "severity": "medium",
+      "advisory_id": "QSC-LIB-0207",
+      "readiness": "upgrade-required",
+      "location": {
+        "path": "python/requirements.txt",
+        "line": 1,
+        "column": null,
+        "snippet": "cryptography@41.0.0",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "library",
+      "quantum_threat": "shor",
+      "language": "pypi",
+      "evidence": "cryptography@41.0.0",
+      "confidence": "high",
+      "extra": {
+        "package": "cryptography",
+        "version": "41.0.0",
+        "ecosystem": "pypi",
+        "role": "crypto library",
+        "pqc": "available",
+        "pqc_since": "50.0",
+        "algorithms": [
+          "RSA",
+          "ECDSA",
+          "ECDH"
+        ],
+        "notes": "ML-KEM and ML-DSA verified in 50.0.2"
+      },
+      "fingerprint": "b5afd27549f42ac0"
+    },
+    {
+      "rule_id": "dep-pypi-pyjwt",
+      "detector": "dependency",
+      "title": "PyJWT@2.8.0 \u2014 JWT with quantum-vulnerable algorithms; the post-quantum standard exists but this library lacks it",
+      "severity": "medium",
+      "advisory_id": "QSC-PROTO-0104",
+      "readiness": "provider-pending",
+      "location": {
+        "path": "python/requirements.txt",
+        "line": 2,
+        "column": null,
+        "snippet": "PyJWT@2.8.0",
+        "target": null
+      },
+      "algorithm": "RSA",
+      "usage": "library",
+      "quantum_threat": "shor",
+      "language": "pypi",
+      "evidence": "PyJWT@2.8.0",
+      "confidence": "high",
+      "extra": {
+        "package": "PyJWT",
+        "version": "2.8.0",
+        "ecosystem": "pypi",
+        "role": "JWT",
+        "pqc": "provider-pending",
+        "pqc_since": null,
+        "algorithms": [
+          "RSA",
+          "ECDSA"
+        ],
+        "notes": null
+      },
+      "fingerprint": "286073bcb28bb68b"
+    },
+    {
+      "rule_id": "go-mlkem",
+      "detector": "source",
+      "title": "ML-KEM-768 in use",
+      "severity": "info",
+      "advisory_id": "QSC-ALG-0000",
+      "readiness": "no-action",
+      "location": {
+        "path": "go/kem.go",
+        "line": 8,
+        "column": 13,
+        "snippet": "dk, err := mlkem.GenerateKey768()",
+        "target": null
+      },
+      "algorithm": "ML-KEM",
+      "usage": "kex",
+      "quantum_threat": "none",
+      "language": "go",
+      "evidence": "mlkem.GenerateKey768(",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "3cffef99d58da53d"
+    },
+    {
+      "rule_id": "jvm-jca-cipher-symmetric",
+      "detector": "source",
+      "title": "Symmetric cipher (AES)",
+      "severity": "info",
+      "advisory_id": "QSC-ALG-0008",
+      "readiness": "fix-available",
+      "location": {
+        "path": "java/src/main/java/com/example/payments/SessionKeys.java",
+        "line": 35,
+        "column": 22,
+        "snippet": "Cipher aes = Cipher.getInstance(\"AES/ECB/PKCS5Padding\");",
+        "target": null
+      },
+      "algorithm": "AES",
+      "usage": "cipher",
+      "quantum_threat": "grover",
+      "language": "java",
+      "evidence": "Cipher.getInstance(\"AES/",
+      "confidence": "high",
+      "extra": {},
+      "fingerprint": "a57fff9ba1e4b543"
+    }
+  ]
+}
