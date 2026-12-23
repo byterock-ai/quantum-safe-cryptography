@@ -1,0 +1,26 @@
+# Try the scanner on the sample app, from your own fork of this repository, with no install.
+# 1. Fork the repository. 2. Add your free key as the Actions secret QSC_LICENSE_KEY.
+# 3. Actions tab → enable workflows → "Try it on the sample app" → Run workflow.
+name: Try it on the sample app
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Scan the sample app
+        uses: ./
+        with:
+          license-key: ${{ secrets.QSC_LICENSE_KEY }}
+          path: sample-app
+          app-name: Sample payments app
+          formats: all
+          fail-on: none

@@ -8,6 +8,46 @@ The scanner runs as a container on your runner. Your code and results stay there
 
 ![Sample readiness report](docs/report.png)
 
+## Try it on our sample app first
+
+You don't need to point the scanner at your own code to see what it does. [`sample-app/`](sample-app/) is a small, deliberately vulnerable payments project (Java, Python, Node.js, Go, nginx and SSH configuration, an RSA certificate). Scan it in about two minutes.
+
+**1. See the result without a key.** [Open the sample report](https://quantumsafecryptography.com/sample-report/qsc-report.html?utm_source=github&utm_medium=readme) in your browser. It is the real, unedited output of scanner 1.0.4 on `sample-app/`: 37 findings, 7 critical, readiness score 21. The other formats are in [`sample-report/`](sample-report/).
+
+**2. Run it yourself.** You need Docker and a [free 30-day key](https://quantumsafecryptography.com/get-key?utm_source=github&utm_medium=readme) (name and e-mail only).
+
+macOS or Linux:
+
+```sh
+git clone https://github.com/byterock-ai/quantum-safe-cryptography.git
+cd quantum-safe-cryptography
+export QSC_LICENSE_KEY=<your key>
+docker run --rm -u "$(id -u):$(id -g)" -e QSC_LICENSE_KEY -v "$PWD:/src" \
+  byterock/quantumsafecryptography:1 scan sample-app --format all
+```
+
+Windows (PowerShell):
+
+```powershell
+git clone https://github.com/byterock-ai/quantum-safe-cryptography.git
+cd quantum-safe-cryptography
+$env:QSC_LICENSE_KEY = "<your key>"
+docker run --rm -e QSC_LICENSE_KEY -v "${PWD}:/src" `
+  byterock/quantumsafecryptography:1 scan sample-app --format all
+```
+
+The findings print in the terminal, and the reports are written to `qsc-reports/`. Open `qsc-reports/qsc-report.html` and compare it with [`sample-report/`](sample-report/).
+
+**3. Or run it on GitHub, with nothing to install.**
+
+1. [Fork this repository](../../fork).
+2. In your fork, add your key as a secret named `QSC_LICENSE_KEY` (**Settings → Secrets and variables → Actions**).
+3. Open the **Actions** tab, enable workflows, choose **Try it on the sample app** and select **Run workflow**.
+
+The run shows a summary with the score and top findings, puts every finding in the fork's **Security → Code scanning** tab, and keeps all reports as a downloadable artifact.
+
+When you have seen enough, scan your own code: run the same command from your project's folder with `scan .`, or add the Action as shown below.
+
 ## Quick start
 
 1. Get a free 30-day licence key at [quantumsafecryptography.com/get-key](https://quantumsafecryptography.com/get-key?utm_source=github&utm_medium=readme).
@@ -36,10 +76,6 @@ Each run gives you:
 - **Findings in the Security tab** (GitHub code scanning, from the SARIF report), on the line of code they refer to.
 - **A job summary** with the readiness score, the top findings and the mandates they map to.
 - **A `quantum-safe-reports` artifact** with an HTML report for risk reviews, a CycloneDX CBOM, SARIF, JSON and a signed evidence manifest (`qsc-evidence.json`) that auditors can check.
-
-## See it without a key
-
-[`sample-report/`](sample-report/) holds the real output of scanning [`sample-app/`](sample-app/), a small, deliberately vulnerable project in Java, Python, Node.js and Go with TLS and SSH configuration and an RSA certificate. Download [`qsc-report.html`](sample-report/qsc-report.html) and open it in a browser, or read [`qsc-report.md`](sample-report/qsc-report.md) here on GitHub.
 
 ## Inputs
 

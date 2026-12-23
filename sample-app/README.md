@@ -13,11 +13,14 @@ A small payments-style project that uses the cryptography a large quantum comput
 | `config/` | nginx with TLS 1.0/1.1 and a classical key-exchange curve; SSH with RSA/ECDSA host keys and classical key exchange |
 | `certs/` | An RSA certificate. Its private key was deleted when it was made. |
 
-Scan it yourself (needs a [free key](https://quantumsafecryptography.com/get-key?utm_source=github&utm_medium=sample-app)):
+Scan it yourself (needs Docker and a [free key](https://quantumsafecryptography.com/get-key?utm_source=github&utm_medium=sample-app), name and e-mail only). From the root of a clone of this repository:
 
 ```sh
-docker run --rm -e QSC_LICENSE_KEY -v "$PWD:/src" -w /src \
-  byterock/quantumsafecryptography:1 scan sample-app --format html,sarif,cbom
+export QSC_LICENSE_KEY=<your key>
+docker run --rm -u "$(id -u):$(id -g)" -e QSC_LICENSE_KEY -v "$PWD:/src" \
+  byterock/quantumsafecryptography:1 scan sample-app --format all
 ```
 
-Or open the result we already made: [`../sample-report/`](../sample-report/).
+The reports go to `qsc-reports/`. Windows commands and a no-install way, using GitHub Actions in your own fork, are in the [main README](../README.md#try-it-on-our-sample-app-first).
+
+Or open the result we already made: [in your browser](https://quantumsafecryptography.com/sample-report/qsc-report.html?utm_source=github&utm_medium=sample-app), or all formats in [`../sample-report/`](../sample-report/).
